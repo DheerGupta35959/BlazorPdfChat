@@ -1,0 +1,63 @@
+﻿@page "/chat"
+@rendermode InteractiveServer
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <!-- Header Section -->
+        <div class="text-center mb-5">
+            <div class="display-4 text-primary mb-3">💬</div>
+            <h1 class="h2 fw-bold mb-3">Chat with your PDFs</h1>
+            <p class="text-muted lead">Ask questions about your ingested documents and get intelligent responses.</p>
+        </div>
+
+        <!-- Chat Interface Card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-3">
+                    <i class="bi bi-chat-dots me-2"></i>Ask a Question
+                </h5>
+
+                <div class="mb-4">
+                    <textarea @bind="question" class="form-control" rows="4" placeholder="Type your question here..."
+                        style="resize: none;">
+                    </textarea>
+                </div>
+
+                <button class="btn btn-primary w-100" @onclick="Ask" disabled="@asking">
+                    @if (asking)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        <span>Thinking...</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-send me-2"></i>
+                        <span>Ask Question</span>
+                    }
+                </button>
+            </div>
+        </div>
+
+        <!-- Answer Section -->
+        @if (!string.IsNullOrEmpty(answer))
+        {
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-lightbulb me-2"></i>Answer
+                    </h5>
+                    <div class="answer bg-light p-3 rounded">
+                        @answer
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Navigation Link -->
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Back to Ingest
+            </a>
+        </div>
+    </div>
+</div>

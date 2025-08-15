@@ -1,0 +1,37 @@
+﻿@inherits LayoutComponentBase
+
+<div class="min-vh-100 d-flex flex-column">
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
+                <i class="bi bi-file-earmark-text me-2 fs-4"></i>
+                PDF Chat
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <NavMenu />
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 bg-light">
+        <div class="container-fluid py-4">
+            @Body
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-3 bg-white border-top text-center text-muted small">
+        <div class="container-fluid">
+            <span>Made with ❤ by <a href="https://dheergupta.in" target="_blank" class="text-decoration-none">Dheer
+                    Gupta</a></span>
+        </div>
+    </footer>
+</div>

@@ -1,0 +1,67 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <!-- Header Section -->
+        <div class="text-center mb-5">
+            <div class="display-4 text-primary mb-3">📄</div>
+            <h1 class="h2 fw-bold mb-3">PDF Ingestion</h1>
+            <p class="text-muted lead">Upload PDFs and ingest them into the local vector index for intelligent chat
+                interactions.</p>
+        </div>
+
+        <!-- Upload Card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-3">
+                    <i class="bi bi-cloud-upload me-2"></i>Upload PDFs
+                </h5>
+
+                <div class="mb-4">
+                    <InputFile OnChange="OnUpload" accept=".pdf" multiple class="form-control" />
+                    <div class="form-text">Select one or more PDF files to upload</div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(_uploadMessage))
+                {
+                    <div class="alert @(_uploadSuccess ? "alert-success" : "alert-danger") d-flex align-items-center"
+                        role="alert">
+                        <i class="bi @(_uploadSuccess ? "bi-check-circle" : "bi-exclamation-triangle") me-2"></i>
+                        <div>@_uploadMessage</div>
+                    </div>
+                }
+
+                @if (_pdfs?.Any() == true)
+                {
+                    <div class="alert alert-info d-flex align-items-center" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <div>
+                            <strong>Found PDFs:</strong> @string.Join(", ", _pdfs)
+                        </div>
+                    </div>
+                }
+
+                <button class="btn btn-primary w-100" @onclick="IngestAll" disabled="@_ingesting">
+                    @if (_ingesting)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        <span>Ingesting...</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-play-fill me-2"></i>
+                        <span>Ingest All PDFs</span>
+                    }
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Link -->
+        <div class="text-center mt-4">
+            <a href="/chat" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-right me-2"></i>Go to Chat
+            </a>
+        </div>
+    </div>
+</div>
